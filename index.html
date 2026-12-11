@@ -233,10 +233,11 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
       <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
         <ol class="steps">
           <li>위의 <b>ZIP 파일 내려받기</b>를 눌러 파일을 받고, 더블클릭해 압축을 풉니다.</li>
-          <li>풀린 폴더에서 <code>SermonWriter.command</code>를 더블클릭합니다. 처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있고, 이후 브라우저에서 앱이 열립니다.
-            <div class="hint">열리지 않으면 터미널에서 아래 명령을 실행한 뒤 다시 더블클릭하세요.
-              <div class="cmd"><code id="cmd-text">chmod +x SermonWriter.command</code><button type="button" id="copy-btn">복사</button></div>
-            </div></li>
+          <li><b>터미널</b> 앱을 열고 아래 명령을 입력한 뒤, 풀린 폴더의 <code>SermonWriter.command</code> 파일을 터미널 창으로 끌어다 놓고 엔터를 누릅니다. <b>처음 한 번만</b> 하면 됩니다.
+            <div class="cmd"><code id="cmd-text">chmod +x</code><span>(뒤에 띄어쓰기 한 칸)</span><button type="button" id="copy-btn">복사</button></div>
+            <div class="hint">Spotlight에서 &ldquo;터미널&rdquo;을 검색하면 열 수 있습니다. 엔터를 눌렀을 때 아무 메시지 없이 다음 줄이 나오면 성공입니다.</div></li>
+          <li><code>SermonWriter.command</code>를 더블클릭합니다. 처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있고, 이후 브라우저에서 앱이 열립니다.
+            <div class="hint">&ldquo;확인되지 않은 개발자&rdquo; 경고가 뜨면 파일을 우클릭해서 <b>열기</b> → <b>열기</b>를 누르세요.</div></li>
         </ol>
       </div>
     </section>
@@ -289,7 +290,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
 
   var btn = document.getElementById('copy-btn');
   btn.addEventListener('click', function () {
-    var text = document.getElementById('cmd-text').textContent;
+    var text = document.getElementById('cmd-text').textContent + ' ';
     function done() { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () {});
