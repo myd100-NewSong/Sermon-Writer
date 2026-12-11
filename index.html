@@ -7,7 +7,7 @@
 <meta name="description" content="설교자의 본문 연구와 원고 작성을 돕는 설교 노트 & 원고 도우미. Windows와 Mac에서 내려받아 바로 쓸 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f4f6f8;
@@ -19,8 +19,8 @@
   --accent-ink: #ffffff;
   --mark: #fff3c4;
   --code-bg: #e9eef3;
-  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Malgun Gothic", serif;
-  --sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --serif: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sans: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -118,7 +118,7 @@ ol.steps > li::marker { font-weight: 700; color: var(--accent); }
 }
 .hint.warn { border-color: var(--accent); color: var(--ink); }
 code {
-  font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 0.9em;
+  font-family: var(--sans); font-size: 0.95em;
   background: var(--code-bg); padding: 2px 7px; border-radius: 5px;
 }
 .cmd { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
