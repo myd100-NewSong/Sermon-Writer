@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설교문 쓰기 — 설치 안내</title>
+<meta name="description" content="설교자의 본문 연구와 원고 작성을 돕는 설교 노트 & 원고 도우미. Windows와 Mac에서 내려받아 바로 쓸 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6675;
+  --line: #d9dfe6;
+  --accent: #1d5c8a;
+  --accent-ink: #ffffff;
+  --mark: #fff3c4;
+  --code-bg: #e9eef3;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12171d;
+    --surface: #1a212a;
+    --ink: #e6ebf0;
+    --muted: #9aa7b5;
+    --line: #2b3440;
+    --accent: #6db2e6;
+    --accent-ink: #0d1722;
+    --mark: #4a4220;
+    --code-bg: #232c37;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.75;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+header.top { padding: 20px 0; border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 19px; }
+.brand small { font-family: var(--sans); font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+header.top a { font-size: 15px; }
+
+/* hero */
+.hero { padding: 64px 0 48px; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 700; margin: 0 0 18px;
+  font-size: clamp(30px, 5.6vw, 46px); line-height: 1.35; letter-spacing: -0.01em;
+  max-width: 17em; word-break: keep-all;
+}
+.hero p.lead { margin: 0 0 28px; color: var(--muted); max-width: 32em; word-break: keep-all; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+.btn {
+  display: inline-block; padding: 13px 24px; border-radius: 8px; text-decoration: none;
+  font-weight: 700; font-size: 16px; border: 2px solid var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+/* app preview: notes beside manuscript */
+.preview {
+  display: grid; grid-template-columns: 1fr 1.25fr; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.preview .pane { padding: 20px 22px; font-size: 15px; line-height: 1.7; }
+.preview .pane + .pane { border-left: 1px solid var(--line); }
+.preview h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.verse { margin: 0 0 14px; }
+.verse b { font-family: var(--serif); }
+.note { margin: 4px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+.tabs-mock { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabs-mock span { padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.tabs-mock span.on { background: var(--mark); color: var(--ink); border-color: transparent; font-weight: 700; }
+.ms { margin: 0; font-family: var(--serif); line-height: 1.9; }
+.caption { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.chip {
+  display: inline-block; margin-left: 6px; padding: 0 9px; border: 1px solid var(--accent);
+  border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--accent); line-height: 1.6; white-space: nowrap;
+}
+.lede { margin: 0 0 20px; max-width: 40em; word-break: keep-all; }
+.sub { margin: 28px 0 8px; font-size: 18px; font-weight: 700; }
+
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+section h2 { font-family: var(--serif); font-size: 26px; line-height: 1.4; margin: 0 0 18px; }
+.features { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 40em; }
+.features li { padding-left: 18px; position: relative; word-break: keep-all; }
+.features li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.features b { font-weight: 700; }
+
+/* install */
+.os-switch { display: inline-flex; border: 2px solid var(--accent); border-radius: 8px; overflow: hidden; margin-bottom: 22px; }
+.os-switch button {
+  font: inherit; font-weight: 700; padding: 10px 28px; border: 0; cursor: pointer;
+  background: transparent; color: var(--accent);
+}
+.os-switch button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.panel[hidden] { display: none; }
+ol.steps { margin: 0; padding-left: 26px; max-width: 40em; }
+ol.steps > li { margin-bottom: 20px; padding-left: 6px; word-break: keep-all; }
+ol.steps > li::marker { font-weight: 700; color: var(--accent); }
+.hint {
+  margin: 8px 0 0; padding: 10px 14px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; font-size: 15px; color: var(--muted);
+}
+.hint.warn { border-color: var(--accent); color: var(--ink); }
+code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 0.9em;
+  background: var(--code-bg); padding: 2px 7px; border-radius: 5px;
+}
+.cmd { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.cmd button {
+  font: inherit; font-size: 14px; padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: transparent; color: var(--accent);
+}
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; max-width: 40em; }
+summary { padding: 13px 18px; cursor: pointer; font-weight: 700; }
+details > div { padding: 0 18px 14px; color: var(--muted); word-break: keep-all; }
+
+footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding: 44px 0 36px; }
+  .preview { grid-template-columns: 1fr; }
+  .preview .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+  .os-switch button { padding: 10px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">설교문 쓰기<small>v0.0.3</small></div>
+    <a href="https://github.com/myd100-NewSong/Sermon-Writer">GitHub 저장소</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>본문 묵상 노트가 설교 원고로 이어집니다</h1>
+      <p class="lead">설교자의 본문 연구와 원고 작성을 돕는 설교 노트 &amp; 원고 도우미입니다. 내 컴퓨터에서 실행되고, 화면은 웹브라우저로 열립니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/myd100-NewSong/Sermon-Writer/archive/refs/heads/main.zip">ZIP 파일 내려받기</a>
+        <a class="btn ghost" href="#install">설치 방법 보기</a>
+      </div>
+
+      <div class="preview" aria-label="앱 화면 예시">
+        <div class="pane">
+          <h3>절별 노트</h3>
+          <div class="verse"><b>요 3:16</b> 하나님이 세상을 이처럼 사랑하사…<span class="chip">원어</span><span class="chip">주석</span>
+            <p class="note">‘세상’은 누구인가? 사랑의 방향부터 말하기.</p></div>
+          <div class="verse"><b>요 3:17</b> 세상을 구원하려 하심이라<span class="chip">원어</span><span class="chip">주석</span>
+            <p class="note">정죄가 아니라 구원이 목적.</p></div>
+        </div>
+        <div class="pane">
+          <h3>설교 쓰기</h3>
+          <div class="tabs-mock"><span>도입</span><span class="on">대지 1</span><span>대지 2</span><span>대지 3</span><span>결론</span></div>
+          <p class="ms">내 노트를 모아 보며, 말하듯 읽히는 원고로 다듬어 갑니다.</p>
+        </div>
+      </div>
+      <p class="caption">화면 예시입니다. 왼쪽의 절별 노트를 보면서 오른쪽에서 원고를 씁니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <h2>할 수 있는 일</h2>
+      <ul class="features">
+        <li><b>절별 노트</b>: 본문을 붙여 넣거나 에레우나오에서 보내고, 절마다 묵상과 연구를 적어 둡니다.</li>
+        <li><b>자료 모으기</b>: 글을 붙여 넣거나, TXT·PDF 파일과 링크를 설교 폴더에 저장해 둡니다.</li>
+        <li><b>원고 저장과 백업</b>: 원고는 .txt와 .rtf(Pages·워드에서 열림)로 저장되고, 전체 자료를 .zip으로 백업할 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section id="ereunao">
+      <h2>에레우나오에서 검색하고 바로 붙이기</h2>
+      <p class="lede">본문을 복사해서 붙여 넣는 수고를 줄였습니다. 성경 검색 앱 <a href="https://myd100-newsong.github.io/ereunao/index.html">에레우나오</a>에서 구절을 찾고, 버튼 한 번으로 설교 앱에 보냅니다.</p>
+      <ol class="steps">
+        <li>에레우나오에서 설교할 본문을 검색합니다.</li>
+        <li>검색 결과에서 <b>✍️ 설교</b> 버튼을 누릅니다.</li>
+        <li>설교 앱에 <b>에레우나오에서 본문이 도착했습니다</b>라는 안내가 뜹니다. <b>현재 설교에 바로 적용</b>하거나, 새 설교 폴더를 만들어 적용하세요. 본문이 절별로 나뉘어 절마다 노트 칸이 생깁니다.
+          <div class="hint">설교 앱이 실행 중일 때 쓸 수 있습니다. 앱 안의 <b>에레우나오</b> 버튼으로도 바로 열 수 있어요.</div></li>
+      </ol>
+    </section>
+
+    <section id="commentary">
+      <h2>해외 주석을 설교 준비에 쓰기</h2>
+      <p class="lede">본문의 각 절 옆에 <span class="chip">원어</span> <span class="chip">주석</span> 버튼이 있습니다. 묵상하다가 막히는 절에서 바로 눌러 보세요.</p>
+      <ul class="features">
+        <li><b>원어</b>: 누르면 그 절의 원어(인터리니어) 풀이 페이지가 BibleHub에서 열립니다.</li>
+        <li><b>주석</b>: 매튜 헨리, 칼빈 같은 영어 고전 주석을 그 절에 맞춰 보여 줍니다. <b>이 장 전체 보기</b>로 앞뒤 흐름을 보고, <b>복사</b>로 가져갈 수 있습니다.</li>
+        <li><b>한글 번역</b>: 번역용 안내문과 주석을 한 번에 복사해 Gemini·ChatGPT·Claude 중 편한 곳에 붙여 넣습니다. Gemini 키를 입력해 두었다면 앱에서 <b>바로 한글 번역</b>도 됩니다. 번역문은 <b>설교 자료(.txt)로 저장</b>해 둘 수 있습니다.</li>
+      </ul>
+      <div class="hint">주석을 불러오려면 인터넷 연결이 필요하고, 볼 수 있는 주석 목록은 제공 서비스에 따라 달라질 수 있습니다. AI 번역은 참고용이니, 설교에 인용하기 전에 원문을 한 번 확인하세요.</div>
+    </section>
+
+    <section id="install">
+      <h2>설치 방법</h2>
+      <div class="os-switch" role="tablist" aria-label="운영체제 선택">
+        <button role="tab" id="tab-win" aria-selected="true" aria-controls="panel-win">Windows</button>
+        <button role="tab" id="tab-mac" aria-selected="false" aria-controls="panel-mac">Mac</button>
+      </div>
+
+      <div class="panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+        <ol class="steps">
+          <li><a href="https://www.python.org/downloads/">python.org</a>에서 Python을 설치합니다.
+            <div class="hint warn">설치 첫 화면 아래쪽의 <code>Add python.exe to PATH</code>를 반드시 체크하고 설치하세요. 이것을 빠뜨리면 앱이 실행되지 않습니다.</div></li>
+          <li>위의 <b>ZIP 파일 내려받기</b>를 눌러 파일을 받고, 압축을 풉니다.
+            <div class="hint">ZIP 파일을 우클릭해 <b>모두 압축 풀기</b>를 선택하세요. 압축을 풀지 않고 ZIP 안에서 바로 실행하면 안 됩니다.</div></li>
+          <li>풀린 폴더에서 <code>설교문쓰기.bat</code>를 더블클릭합니다.
+            <div class="hint">처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있습니다. 검은 창은 닫지 말고 기다리면 브라우저에서 앱이 열립니다. Windows 보호 경고가 뜨면 <b>추가 정보</b> → <b>실행</b>을 누르세요.</div></li>
+        </ol>
+      </div>
+
+      <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+        <ol class="steps">
+          <li>위의 <b>ZIP 파일 내려받기</b>를 눌러 파일을 받고, 더블클릭해 압축을 풉니다.</li>
+          <li>풀린 폴더에서 <code>설교문쓰기.command</code>를 더블클릭합니다. 처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있고, 이후 브라우저에서 앱이 열립니다.
+            <div class="hint">열리지 않으면 터미널에서 아래 명령을 실행한 뒤 다시 더블클릭하세요.
+              <div class="cmd"><code id="cmd-text">chmod +x 설교문쓰기.command</code><button type="button" id="copy-btn">복사</button></div>
+            </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>처음 쓸 때</h2>
+      <ul class="features">
+        <li><b>두 번째부터는</b> <code>설교문쓰기.bat</code>(Mac은 <code>.command</code>)만 더블클릭하면 됩니다.</li>
+        <li><b>Gemini 키는 선택입니다.</b> <a href="https://aistudio.google.com/apikey">Google AI Studio</a>에서 무료 키를 받아 앱에 입력하면 초안과 주석 번역을 앱에서 바로 받고, 키 없이도 프롬프트 복사 방식으로 쓸 수 있습니다.</li>
+        <li><b>자료는 내 컴퓨터에 저장됩니다.</b> 기본 위치는 사용자 폴더 안의 <code>SermonApp</code>이고, 앱 왼쪽의 <b>자료 폴더 선택</b>에서 바꿀 수 있습니다. Gemini를 쓰면 AI 요청에 보낸 글은 Google로 전송됩니다.</li>
+        <li><b>끝낼 때</b>는 검은 창을 닫으면 됩니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>문제가 생기면</h2>
+      <details>
+        <summary>검은 창이 바로 닫혀요</summary>
+        <div>Python이 설치되지 않았거나 PATH 체크가 빠졌을 가능성이 큽니다. Python을 지우고 다시 설치하면서 <b>Add python.exe to PATH</b>를 체크해 보세요.</div>
+      </details>
+      <details>
+        <summary>브라우저가 자동으로 열리지 않아요</summary>
+        <div>검은 창이 열려 있는 상태에서 브라우저 주소창에 <code>localhost:8501</code>을 입력해 보세요.</div>
+      </details>
+      <details>
+        <summary>앱을 업데이트하려면 어떻게 하나요?</summary>
+        <div>새 ZIP 파일을 받아 압축을 풀고 같은 방법으로 실행하세요. 자료는 <code>SermonApp</code> 폴더에 따로 있어서 그대로 남아 있습니다.</div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">설교문 쓰기 v0.0.3 · <a href="https://github.com/myd100-NewSong/Sermon-Writer">github.com/myd100-NewSong/Sermon-Writer</a></div>
+</footer>
+
+<script>
+(function () {
+  var tabs = { win: document.getElementById('tab-win'), mac: document.getElementById('tab-mac') };
+  var panels = { win: document.getElementById('panel-win'), mac: document.getElementById('panel-mac') };
+  function show(os) {
+    for (var k in tabs) {
+      tabs[k].setAttribute('aria-selected', k === os ? 'true' : 'false');
+      panels[k].hidden = (k !== os);
+    }
+  }
+  tabs.win.addEventListener('click', function () { show('win'); });
+  tabs.mac.addEventListener('click', function () { show('mac'); });
+  if (/Mac|iPhone|iPad/i.test(navigator.userAgent) && !/Windows/i.test(navigator.userAgent)) show('mac');
+
+  var btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('cmd-text').textContent;
+    function done() { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  });
+})();
+</script>
+</body>
+</html>
