@@ -155,7 +155,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
 <main>
   <div class="wrap">
     <div class="hero">
-      <h1>본문 묵상 노트가 설교 원고로 이어집니다</h1>
+      <h1>묵상 노트가 설교 원고로 이어집니다</h1>
       <p class="lead">설교자의 본문 연구와 원고 작성을 돕는 설교 노트 &amp; 원고 도우미입니다.<br>내 컴퓨터에서 실행되고, 화면은 웹브라우저로 열립니다.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/myd100-NewSong/Sermon-Writer/archive/refs/heads/main.zip">ZIP 파일 내려받기</a>
@@ -225,7 +225,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
             <div class="hint warn">설치 첫 화면 아래쪽의 <code>Add python.exe to PATH</code>를 반드시 체크하고 설치하세요. 이것을 빠뜨리면 앱이 실행되지 않습니다.</div></li>
           <li>위의 <b>ZIP 파일 내려받기</b>를 눌러 파일을 받고, 압축을 풉니다.
             <div class="hint">ZIP 파일을 우클릭해 <b>모두 압축 풀기</b>를 선택하세요. 압축을 풀지 않고 ZIP 안에서 바로 실행하면 안 됩니다.</div></li>
-          <li>풀린 폴더에서 <code>설교문쓰기.bat</code>를 더블클릭합니다.
+          <li>풀린 폴더에서 <code>SermonWriter.bat</code>를 더블클릭합니다.
             <div class="hint">처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있습니다. 검은 창은 닫지 말고 기다리면 브라우저에서 앱이 열립니다. Windows 보호 경고가 뜨면 <b>추가 정보</b> → <b>실행</b>을 누르세요.</div></li>
         </ol>
       </div>
@@ -233,9 +233,9 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
       <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
         <ol class="steps">
           <li>위의 <b>ZIP 파일 내려받기</b>를 눌러 파일을 받고, 더블클릭해 압축을 풉니다.</li>
-          <li>풀린 폴더에서 <code>설교문쓰기.command</code>를 더블클릭합니다. 처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있고, 이후 브라우저에서 앱이 열립니다.
+          <li>풀린 폴더에서 <code>SermonWriter.command</code>를 더블클릭합니다. 처음에는 필요한 프로그램을 준비하느라 몇 분 걸릴 수 있고, 이후 브라우저에서 앱이 열립니다.
             <div class="hint">열리지 않으면 터미널에서 아래 명령을 실행한 뒤 다시 더블클릭하세요.
-              <div class="cmd"><code id="cmd-text">chmod +x 설교문쓰기.command</code><button type="button" id="copy-btn">복사</button></div>
+              <div class="cmd"><code id="cmd-text">chmod +x SermonWriter.command</code><button type="button" id="copy-btn">복사</button></div>
             </div></li>
         </ol>
       </div>
@@ -244,7 +244,7 @@ footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--m
     <section>
       <h2>처음 쓸 때</h2>
       <ul class="features">
-        <li><b>두 번째부터는</b> <code>설교문쓰기.bat</code>(Mac은 <code>.command</code>)만 더블클릭하면 됩니다.</li>
+        <li><b>두 번째부터는</b> <code>SermonWriter.bat</code>(Mac은 <code>SermonWriter.command</code>)만 더블클릭하면 됩니다.</li>
         <li><b>Gemini 키는 선택입니다.</b> <a href="https://aistudio.google.com/apikey">Google AI Studio</a>에서 무료 키를 받아 앱에 입력하면 초안과 주석 번역을 앱에서 바로 받고, 키 없이도 프롬프트 복사 방식으로 쓸 수 있습니다.</li>
         <li><b>자료는 내 컴퓨터에 저장됩니다.</b> 기본 위치는 사용자 폴더 안의 <code>SermonApp</code>이고, 앱 왼쪽의 <b>자료 폴더 선택</b>에서 바꿀 수 있습니다. Gemini를 쓰면 AI 요청에 보낸 글은 Google로 전송됩니다.</li>
         <li><b>끝낼 때</b>는 검은 창을 닫으면 됩니다.</li>
