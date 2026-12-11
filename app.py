@@ -1,4 +1,4 @@
-"""설교문 쓰기 v0.0.3 (Streamlit + Google AI Studio의 Gemini 무료 키, 또는 프롬프트 복사)
+"""설교문 쓰기 v0.0.4 (Streamlit + Google AI Studio의 Gemini 무료 키, 또는 프롬프트 복사)
 - 에레우나오 연동 + BibleHub 원어 링크 + 주석 팝업/번역 + 절별 노트
 - 스크리브너식 글 모으기 이중창 + 노트 .txt 내보내기
 - 원고는 .txt / .rtf(Pages·워드에서 열림)로 저장 + 원클릭 .zip 백업
@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 from pathlib import Path
 import streamlit as st
 
-APP_VERSION = "0.0.3"
+APP_VERSION = "0.0.4"
 ICLOUD = Path.home() / "Library/Mobile Documents/com~apple~CloudDocs"
 DEFAULT_ROOT = (ICLOUD if ICLOUD.exists() else Path.home()) / "SermonApp"
 CONFIG_PATH = Path.home() / ".sermonapp_config.json"
